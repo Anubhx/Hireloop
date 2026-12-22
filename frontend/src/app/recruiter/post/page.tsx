@@ -3,12 +3,12 @@ import { Sidebar } from "@/components/Sidebar";
 
 export default function RecruiterPost() {
   return (
-    <div className="min-h-screen bg-[#ECEBF5]">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="flex pt-[52px]">
+      <div className="flex min-h-screen pt-[52px]">
         <Sidebar role="recruiter" />
 
-        <div className="flex-1 bg-[var(--brand-50)] overflow-hidden">
+        <div className="flex-1 bg-background overflow-hidden">
           <div className="px-5 py-4 border-b border-border-color bg-surface flex items-center justify-between">
             <div>
               <h1 className="font-display text-base font-bold text-text-primary tracking-tight">
@@ -25,7 +25,7 @@ export default function RecruiterPost() {
 
           <div className="p-3 space-y-3">
             <div>
-              <label className="text-[11px] font-medium text-text-muted mb-1 block">
+              <label className="text-xs font-medium text-text-muted mb-1 block">
                 Job Title
               </label>
               <input
@@ -35,7 +35,7 @@ export default function RecruiterPost() {
               />
             </div>
             <div>
-              <label className="text-[11px] font-medium text-text-muted mb-1 block">
+              <label className="text-xs font-medium text-text-muted mb-1 block">
                 Company
               </label>
               <input
@@ -45,7 +45,7 @@ export default function RecruiterPost() {
               />
             </div>
             <div>
-              <label className="text-[11px] font-medium text-text-muted mb-1 block">
+              <label className="text-xs font-medium text-text-muted mb-1 block">
                 Job Description
               </label>
               <textarea
@@ -55,10 +55,10 @@ export default function RecruiterPost() {
             </div>
 
             <div className="bg-success-light rounded-md p-3">
-              <div className="text-[11px] font-semibold text-success mb-1">
-                ✓ Agent will parse requirements
+              <div className="text-xs font-semibold text-success mb-1">
+                Agent will parse requirements
               </div>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-xs text-text-muted">
                 Skills, nice-to-haves, and seniority level will be extracted automatically.
               </p>
             </div>

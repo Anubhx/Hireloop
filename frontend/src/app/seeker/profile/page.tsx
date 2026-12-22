@@ -73,12 +73,12 @@ export default function SeekerProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEBF5]">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="flex pt-[52px]">
+      <div className="flex min-h-screen pt-[52px]">
         <Sidebar role="seeker" />
 
-        <div className="flex-1 bg-[var(--brand-50)] overflow-hidden">
+        <div className="flex-1 bg-background overflow-hidden">
           <div className="px-5 py-4 border-b border-border-color bg-surface flex items-center justify-between">
             <div>
               <h1 className="font-display text-base font-bold text-text-primary tracking-tight">
@@ -112,19 +112,19 @@ export default function SeekerProfile() {
                   <div className="text-sm font-medium text-text-primary">
                     Parsing resume...
                   </div>
-                  <div className="text-[11px] text-text-muted">
+                  <div className="text-xs text-text-muted">
                     Extracting skills and experience
                   </div>
                 </div>
               ) : uploadSuccess ? (
                 <div className="flex flex-col items-center gap-2">
                   <div className="w-10 h-10 rounded-full bg-success-light flex items-center justify-center text-success text-lg">
-                    ✓
+                   
                   </div>
                   <div className="text-sm font-medium text-success">
                     Resume uploaded successfully!
                   </div>
-                  <div className="text-[11px] text-text-muted">
+                  <div className="text-xs text-text-muted">
                     Redirecting to job discovery...
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export default function SeekerProfile() {
                   <div className="text-sm font-medium text-text-primary">
                     Drop your resume here
                   </div>
-                  <div className="text-[11px] text-text-muted mt-1">
+                  <div className="text-xs text-text-muted mt-1">
                     PDF, DOCX — max 5MB
                   </div>
                   <button
@@ -150,21 +150,21 @@ export default function SeekerProfile() {
             {/* Error message */}
             {error && (
               <div className="mt-3 bg-danger-light rounded-md p-3">
-                <div className="text-[11px] font-semibold text-danger">{error}</div>
+                <div className="text-xs font-semibold text-danger">{error}</div>
               </div>
             )}
 
             {/* Success: Extracted Skills */}
             {uploadSuccess && extractedSkills.length > 0 && (
               <div className="mt-3 bg-success-light rounded-md p-3">
-                <div className="text-[11px] font-semibold text-success mb-2">
-                  ✓ Agent extracted from your resume
+                <div className="text-xs font-semibold text-success mb-2">
+                  Agent extracted from your resume
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {extractedSkills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-accent-light text-accent border border-accent/20"
+                      className="text-xs font-medium px-2.5 py-1 rounded-sm bg-accent-light text-accent border border-accent/20"
                     >
                       {skill}
                     </span>
@@ -176,10 +176,10 @@ export default function SeekerProfile() {
             {/* Info box */}
             {!uploadSuccess && !error && (
               <div className="mt-3 bg-success-light rounded-md p-3">
-                <div className="text-[11px] font-semibold text-success mb-2">
-                  ✓ Agent will extract from your resume
+                <div className="text-xs font-semibold text-success mb-2">
+                  Agent will extract from your resume
                 </div>
-                <p className="text-[11px] text-text-muted">
+                <p className="text-xs text-text-muted">
                   Skills, experience, and education will be auto-detected.
                 </p>
               </div>

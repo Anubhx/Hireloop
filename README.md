@@ -1,3 +1,5 @@
+<p align="center"><img src="frontend/public/logo.svg" alt="" width="80" height="80"></p>
+
 <div align="center">
   # 🔄 HireLoop — Two-Sided Agentic Hiring & Job Search Platform
 
@@ -14,6 +16,28 @@
 </div>
 
 ---
+
+## Demo
+
+Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
+
+### Landing page and where the loop waits for a person
+
+![Landing page and where the loop waits for a person](docs/media/hire-home.gif)
+
+[4K video](docs/media/hire-home-4k.mp4)
+
+### Writing a cover letter and approving it
+
+![Writing a cover letter and approving it](docs/media/hire-approve.gif)
+
+[4K video](docs/media/hire-approve-4k.mp4)
+
+### Recruiter dashboard and pipeline (sample data in the app)
+
+![Recruiter dashboard and pipeline (sample data in the app)](docs/media/hire-recruiter.gif)
+
+[4K video](docs/media/hire-recruiter-4k.mp4)
 
 ## 📌 Vision & Core Thesis
 

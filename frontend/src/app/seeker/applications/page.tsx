@@ -5,12 +5,12 @@ import { FileText } from "lucide-react";
 
 export default function SeekerApplications() {
   return (
-    <div className="min-h-screen bg-[#ECEBF5]">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="flex pt-[52px]">
+      <div className="flex min-h-screen pt-[52px]">
         <Sidebar role="seeker" />
 
-        <div className="flex-1 bg-[var(--brand-50)] overflow-hidden">
+        <div className="flex-1 bg-background overflow-hidden">
           <div className="px-5 py-4 border-b border-border-color bg-surface flex items-center justify-between">
             <div>
               <h1 className="font-display text-base font-bold text-text-primary tracking-tight">

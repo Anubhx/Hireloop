@@ -8,7 +8,7 @@ import { Button } from "@/components/Button";
 import { ScorePill } from "@/components/StatusBadges";
 import { useUserStore } from "@/lib/store";
 import { getJobs, approveApplication, generateCoverLetter, ScoredJob } from "@/lib/api";
-import { TrendingUp, Send, Clock, Loader2, CheckCircle } from "lucide-react";
+import { Loader2, CheckCircle } from "lucide-react";
 
 interface Stats {
   matched: number;
@@ -112,14 +112,14 @@ export default function SeekerDashboard() {
     {
       value: String(stats.applied),
       label: "Applied",
-      delta: stats.applied > 0 ? "+sent" : null,
+      delta: stats.applied > 0 ? "sent" : null,
       deltaType: "up" as const,
     },
     { value: String(stats.screening), label: "In screening", delta: null, deltaType: null },
     {
       value: String(stats.interview),
       label: "Interview",
-      delta: stats.interview > 0 ? "↑ new" : null,
+      delta: stats.interview > 0 ? "new" : null,
       deltaType: "up" as const,
     },
   ];
@@ -131,12 +131,12 @@ export default function SeekerDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEBF5]">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="flex pt-[52px]">
+      <div className="flex min-h-screen pt-[52px]">
         <Sidebar role="seeker" />
 
-        <div className="flex-1 bg-[var(--brand-50)] overflow-hidden">
+        <div className="flex-1 bg-background overflow-hidden">
           {/* Stats Row — responsive */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border-color border-b border-border-color">
             {statDisplay.map((stat) => (
@@ -144,10 +144,10 @@ export default function SeekerDashboard() {
                 <div className="font-display text-[22px] font-bold text-text-primary tracking-tight">
                   {isLoading ? "—" : stat.value}
                 </div>
-                <div className="text-[11px] text-text-muted mt-0.5">{stat.label}</div>
+                <div className="text-xs text-text-muted mt-0.5">{stat.label}</div>
                 {stat.delta && (
                   <span
-                    className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full inline-block mt-1 ${
+                    className={`text-xs font-medium px-1.5 py-0.5 rounded-sm inline-block mt-1 ${
                       stat.deltaType === "up"
                         ? "bg-success-light text-success"
                         : "bg-danger-light text-danger"
@@ -174,7 +174,7 @@ export default function SeekerDashboard() {
             {/* Pending Approvals */}
             {pendingJob && !approveSuccess && (
               <>
-                <div className="text-[11px] font-semibold text-text-muted uppercase tracking-wide mb-2">
+                <div className="text-xs font-semibold text-text-muted mb-2">
                   Pending approvals
                 </div>
                 <div className="bg-accent-light border border-accent rounded-lg p-3 mb-3">
@@ -183,7 +183,7 @@ export default function SeekerDashboard() {
                       <div className="text-sm font-semibold text-text-primary font-display">
                         {pendingJob.title} — {pendingJob.company}
                       </div>
-                      <div className="text-[11px] text-text-secondary mt-0.5">
+                      <div className="text-xs text-text-secondary mt-0.5">
                         {coverLetter
                           ? "Cover letter ready · review and approve"
                           : "Agent is preparing your application"}
@@ -195,11 +195,11 @@ export default function SeekerDashboard() {
                   {/* Cover Letter Panel */}
                   {showCoverLetter && coverLetter && (
                     <div className="mt-3 bg-white rounded-md p-3 border border-border-color">
-                      <div className="text-[10px] font-semibold text-accent uppercase tracking-wide mb-2">
+                      <div className="text-xs font-semibold text-accent mb-2">
                         Generated Cover Letter
                       </div>
                       <textarea
-                        className="w-full bg-surface-2 border border-border-color rounded-md p-2.5 text-[11px] text-text-primary resize-none min-h-[100px] font-body focus:outline-none focus:border-accent"
+                        className="w-full bg-surface-2 border border-border-color rounded-md p-2.5 text-xs text-text-primary resize-none min-h-[100px] font-body focus:outline-none focus:border-accent"
                         value={coverLetter}
                         onChange={(e) => setCoverLetter(e.target.value)}
                       />
@@ -236,7 +236,7 @@ export default function SeekerDashboard() {
                               Submitting...
                             </>
                           ) : (
-                            <>✓ Approve & Submit</>
+                            <>Approve & Submit</>
                           )}
                         </Button>
                         <Button
@@ -265,7 +265,7 @@ export default function SeekerDashboard() {
             )}
 
             {/* Top Matches */}
-            <div className="text-[11px] font-semibold text-text-muted uppercase tracking-wide mb-2">
+            <div className="text-xs font-semibold text-text-muted mb-2">
               Top matches {topMatches.length > 0 ? `(${topMatches.length})` : ""}
             </div>
             {topMatches.length > 0 ? (
@@ -278,10 +278,10 @@ export default function SeekerDashboard() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-[13px] font-semibold text-text-primary font-display">
+                        <div className="text-sm font-semibold text-text-primary font-display">
                           {job.title}
                         </div>
-                        <div className="text-[11px] text-text-secondary mt-0.5">
+                        <div className="text-xs text-text-secondary mt-0.5">
                           {job.company}
                         </div>
                       </div>
@@ -292,9 +292,9 @@ export default function SeekerDashboard() {
                         {job.matched_skills.slice(0, 3).map((skill) => (
                           <span
                             key={skill}
-                            className="text-[9px] font-medium px-1.5 py-0.5 rounded-full bg-success-light text-success"
+                            className="text-xs font-medium px-1.5 py-0.5 rounded-sm bg-success-light text-success"
                           >
-                            ✓ {skill}
+                            {skill}
                           </span>
                         ))}
                       </div>
@@ -304,45 +304,20 @@ export default function SeekerDashboard() {
               </div>
             ) : (
               <div className="bg-surface border border-border-color rounded-lg p-6 text-center">
-                <div className="text-[11px] text-text-muted">
+                <div className="text-xs text-text-muted">
                   {isLoading
                     ? "Loading job matches..."
                     : "No jobs matched yet. Upload your resume to get started."}
                 </div>
                 <button
                   onClick={() => router.push("/seeker/profile")}
-                  className="mt-2 text-[11px] text-accent font-medium hover:underline"
+                  className="mt-2 text-xs text-accent font-medium hover:underline"
                 >
-                  Go to Profile →
+                  Go to profile
                 </button>
               </div>
             )}
 
-            {/* Quick Stats — responsive */}
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div className="bg-surface border border-border-color rounded-lg p-3">
-                <div className="flex items-center gap-2 text-[11px] font-medium text-text-muted mb-1">
-                  <TrendingUp className="w-3.5 h-3.5" /> Match rate
-                </div>
-                <div className="font-display text-lg font-bold">
-                  {stats.matched > 0 ? "87%" : "—"}
-                </div>
-              </div>
-              <div className="bg-surface border border-border-color rounded-lg p-3">
-                <div className="flex items-center gap-2 text-[11px] font-medium text-text-muted mb-1">
-                  <Send className="w-3.5 h-3.5" /> Auto-applied
-                </div>
-                <div className="font-display text-lg font-bold">{stats.applied}</div>
-              </div>
-              <div className="bg-surface border border-border-color rounded-lg p-3">
-                <div className="flex items-center gap-2 text-[11px] font-medium text-text-muted mb-1">
-                  <Clock className="w-3.5 h-3.5" /> Avg response
-                </div>
-                <div className="font-display text-lg font-bold">
-                  {stats.applied > 0 ? "2.3d" : "—"}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

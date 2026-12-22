@@ -39,7 +39,7 @@ const tagStyles: Record<TagVariant, string> = {
 export function ScorePill({ score, level }: ScorePillProps) {
   return (
     <span
-      className={`text-xs font-semibold px-2 py-[3px] rounded-full whitespace-nowrap shrink-0 ${scoreStyles[level]}`}
+      className={`text-xs font-semibold px-2 py-[3px] rounded-sm whitespace-nowrap shrink-0 ${scoreStyles[level]}`}
     >
       {score}
     </span>
@@ -49,7 +49,7 @@ export function ScorePill({ score, level }: ScorePillProps) {
 export function ConfidenceBadge({ level, children }: ConfidenceBadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1 text-[10px] font-medium px-2 py-[3px] rounded-full ${confidenceStyles[level]}`}
+      className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-[3px] rounded-sm ${confidenceStyles[level]}`}
     >
       {children}
     </span>
@@ -59,7 +59,7 @@ export function ConfidenceBadge({ level, children }: ConfidenceBadgeProps) {
 export function Tag({ variant = "default", children }: TagProps) {
   return (
     <span
-      className={`text-[10px] font-medium px-[7px] py-[2px] rounded-full ${tagStyles[variant]}`}
+      className={`text-xs font-medium px-[7px] py-[2px] rounded-sm ${tagStyles[variant]}`}
     >
       {children}
     </span>
@@ -68,7 +68,7 @@ export function Tag({ variant = "default", children }: TagProps) {
 
 export function SkillChip({ children }: { children: ReactNode }) {
   return (
-    <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-accent-light text-accent border border-accent/20">
+    <span className="text-xs font-medium px-2.5 py-1 rounded-sm bg-accent-light text-accent border border-accent/20">
       {children}
     </span>
   );

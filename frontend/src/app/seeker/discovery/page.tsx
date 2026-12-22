@@ -60,12 +60,12 @@ export default function SeekerDiscovery() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEBF5]">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="flex pt-[52px]">
+      <div className="flex min-h-screen pt-[52px]">
         <Sidebar role="seeker" />
 
-        <div className="flex-1 bg-[var(--brand-50)] overflow-hidden">
+        <div className="flex-1 bg-background overflow-hidden">
           <div className="px-5 py-4 border-b border-border-color bg-surface flex items-center justify-between">
             <div>
               <h1 className="font-display text-base font-bold text-text-primary tracking-tight">
@@ -89,14 +89,14 @@ export default function SeekerDiscovery() {
           {/* Error Banner */}
           {error && (
             <div className="mx-3 mt-3 bg-danger-light rounded-md p-2.5">
-              <div className="text-[11px] text-danger">{error}</div>
+              <div className="text-xs text-danger">{error}</div>
             </div>
           )}
 
           {/* Success Banner */}
           {generationSuccess && (
             <div className="mx-3 mt-3 bg-success-light rounded-md p-2.5">
-              <div className="text-[11px] text-success flex items-center gap-1.5">
+              <div className="text-xs text-success flex items-center gap-1.5">
                 <CheckCircle className="w-3.5 h-3.5" />
                 Cover letter generated! Check the Activity Feed for progress.
               </div>
@@ -110,7 +110,7 @@ export default function SeekerDiscovery() {
               <div className="text-sm font-medium text-text-primary">
                 Agent is searching for jobs
               </div>
-              <div className="text-[11px] text-text-muted mt-1">
+              <div className="text-xs text-text-muted mt-1">
                 Scanning job boards for matches...
               </div>
             </div>
@@ -130,14 +130,14 @@ export default function SeekerDiscovery() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1">
-                      <div className="text-[13px] font-semibold text-text-primary font-display">
+                      <div className="text-sm font-semibold text-text-primary font-display">
                         {job.title}
                       </div>
-                      <div className="text-[11px] text-text-secondary mt-0.5">
+                      <div className="text-xs text-text-secondary mt-0.5">
                         {job.company}
                       </div>
                       {job.description && (
-                        <div className="text-[10px] text-text-muted mt-1 line-clamp-2">
+                        <div className="text-xs text-text-muted mt-1 line-clamp-2">
                           {job.description}
                         </div>
                       )}
@@ -150,7 +150,7 @@ export default function SeekerDiscovery() {
                     <div className="flex flex-wrap gap-1 mt-2">
                       {job.matched_skills?.slice(0, 4).map((skill) => (
                         <Tag key={skill} variant="match">
-                          ✓ {skill}
+                          {skill}
                         </Tag>
                       ))}
                       {job.missing_skills?.slice(0, 2).map((skill) => (
