@@ -17,7 +17,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 
 const sizeStyles: Record<ButtonSize, string> = {
   default: "px-3.5 py-[7px] text-xs",
-  sm: "px-2.5 py-1 text-[11px]",
+  sm: "px-2.5 py-1 text-xs",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

@@ -75,12 +75,12 @@ export default function SeekerActivity() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEBF5]">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="flex pt-[52px]">
+      <div className="flex min-h-screen pt-[52px]">
         <Sidebar role="seeker" />
 
-        <div className="flex-1 bg-[var(--brand-50)] overflow-hidden">
+        <div className="flex-1 bg-background overflow-hidden">
           <div className="px-5 py-4 border-b border-border-color bg-surface flex items-center justify-between">
             <div>
               <h1 className="font-display text-base font-bold text-text-primary tracking-tight">
@@ -95,7 +95,7 @@ export default function SeekerActivity() {
                 <Loader2 className="w-3.5 h-3.5 text-accent animate-spin" />
               )}
               <span
-                className={`flex items-center gap-1.5 text-[11px] ${
+                className={`flex items-center gap-1.5 text-xs ${
                   isConnected ? "text-success" : "text-text-muted"
                 }`}
               >
@@ -112,7 +112,7 @@ export default function SeekerActivity() {
           {/* Error Banner */}
           {error && (
             <div className="mx-3 mt-3 bg-danger-light rounded-md p-2.5">
-              <div className="text-[11px] text-danger">{error}</div>
+              <div className="text-xs text-danger">{error}</div>
             </div>
           )}
 
@@ -135,15 +135,15 @@ export default function SeekerActivity() {
 
                   {/* Content */}
                   <div className="flex-1 pb-1">
-                    <div className="text-[12px] font-medium text-text-primary">
+                    <div className="text-sm font-medium text-text-primary">
                       {log.action}
                     </div>
                     {log.result && (
-                      <div className="text-[11px] text-text-muted mt-0.5">
+                      <div className="text-xs text-text-muted mt-0.5">
                         {log.result}
                       </div>
                     )}
-                    <div className="text-[10px] text-text-muted mt-0.5">
+                    <div className="text-xs text-text-muted mt-0.5">
                       {formatTime(log.timestamp)}
                     </div>
                   </div>

@@ -56,16 +56,13 @@ function SidebarContent({ items, pathname, role }: { items: SidebarItem[]; pathn
           <Link
             key={item.href}
             href={item.href}
-            className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors duration-150 ${
-              isActive ? "bg-accent" : "hover:bg-white/[0.07]"
+            aria-current={isActive ? "page" : undefined}
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors ${
+              isActive ? "bg-accent-light text-accent font-semibold" : "text-text-secondary hover:bg-surface-3"
             }`}
-            title={item.label}
           >
-            <Icon
-              className={`w-[18px] h-[18px] ${
-                isActive ? "text-white" : "text-white/50"
-              }`}
-            />
+            <Icon className="w-[18px] h-[18px] shrink-0" />
+            {item.label}
           </Link>
         );
       })}
@@ -84,6 +81,7 @@ export function Sidebar({ role }: SidebarProps) {
       {/* Mobile hamburger button */}
       <button
         onClick={() => setMobileOpen(true)}
+        aria-label="Open menu"
         className="md:hidden fixed bottom-4 left-4 z-40 w-10 h-10 bg-brand-800 rounded-lg flex items-center justify-center shadow-elevated"
       >
         <Menu className="w-5 h-5 text-white" />
@@ -99,21 +97,22 @@ export function Sidebar({ role }: SidebarProps) {
 
       {/* Mobile sidebar drawer */}
       <div
-        className={`md:hidden fixed top-[52px] left-0 bottom-0 z-40 w-14 bg-brand-800 py-3 flex flex-col items-center gap-1 transition-transform duration-200 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        className={`md:hidden fixed top-[52px] left-0 bottom-0 z-40 w-52 bg-surface border-r border-border-color p-2 flex flex-col gap-1 transition-transform duration-200 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full invisible"
         }`}
       >
         <button
           onClick={() => setMobileOpen(false)}
-          className="w-9 h-9 rounded-md flex items-center justify-center hover:bg-white/[0.07] mb-1"
+          aria-label="Close menu"
+          className="self-end w-9 h-9 rounded-md flex items-center justify-center hover:bg-surface-3"
         >
-          <X className="w-[18px] h-[18px] text-white/50" />
+          <X className="w-[18px] h-[18px]" />
         </button>
         <SidebarContent items={items} pathname={pathname} role={role} />
       </div>
 
       {/* Desktop sidebar - always visible on md+ */}
-      <div className="hidden md:flex w-14 bg-brand-800 py-3 flex-col items-center gap-1 shrink-0">
+      <div className="hidden md:flex w-48 bg-surface border-r border-border-color p-2 flex-col gap-1 shrink-0">
         <SidebarContent items={items} pathname={pathname} role={role} />
       </div>
     </>
