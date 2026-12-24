@@ -17,6 +17,12 @@
 
 ---
 
+## Launch video
+
+[![HireLoop launch video. Opens the portfolio page with the player.](docs/brag.jpg)](https://anubhx.runs-on.dev/#/works/hireloop)
+
+Watch it on [my portfolio](https://anubhx.runs-on.dev/#/works/hireloop) or download [docs/brag.mp4](docs/brag.mp4). About 20 seconds, with sound.
+
 ## Demo
 
 Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
